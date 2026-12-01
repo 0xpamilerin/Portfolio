@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
+
   <!-- Primary SEO Metadata -->
-  <title>0xpamilerin | Pamilerin Adeeko - Front-End Developer</title>
-  <meta name="description" content="Portfolio of Pamilerin Adeeko (0xpamilerin), a front-end developer based in Ibadan, Nigeria specializing in React, JavaScript, Tailwind CSS, and building interactive web applications." />
-  <meta name="keywords" content="Pamilerin Adeeko, 0xpamilerin, Front-End Developer, UI Engineer, React Developer Nigeria, Web Developer Ibadan" />
+  <title>{{ profile.seo.title or "0xpamilerin | Pamilerin Adeeko - Front-End Developer" }}</title>
+  <meta name="description" content="{{ profile.seo.description or 'Portfolio of Pamilerin Adeeko (0xpamilerin), a front-end developer based in Ibadan, Nigeria.' }}" />
+  <meta name="keywords" content="{{ profile.seo.keywords or 'Pamilerin Adeeko, 0xpamilerin, Front-End Developer, UI Engineer' }}" />
   <meta name="author" content="Pamilerin Adeeko" />
   <link rel="canonical" href="https://0xpamilerin.netlify.app/" />
   <meta name="google-site-verification" content="woaDDSvKT5-ecXmF-RnJly9pkrv2i1VQgeTvPAc-mhQ" />
 
-  <!-- Open Graph / Social Media Previews (LinkedIn, Twitter, WhatsApp) -->
+  <!-- Open Graph / Social Media Previews -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://0xpamilerin.netlify.app/" />
-  <meta property="og:title" content="0xpamilerin | Pamilerin Adeeko - Front-End Developer" />
-  <meta property="og:description" content="Explore the portfolio of 0xpamilerin, showcasing modern web development projects built with React, Tailwind CSS, and Supabase." />
-  
+  <meta property="og:title" content="{{ profile.seo.title or '0xpamilerin | Pamilerin Adeeko - Front-End Developer' }}" />
+  <meta property="og:description" content="{{ profile.seo.description or 'Explore the portfolio of 0xpamilerin, showcasing modern web development projects.' }}" />
+
   <!-- Twitter Card Data -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="0xpamilerin | Pamilerin Adeeko - Front-End Developer" />
+  <meta name="twitter:title" content="{{ profile.seo.title or '0xpamilerin | Pamilerin Adeeko - Front-End Developer' }}" />
   <meta name="twitter:description" content="Front-End Developer and UI Engineer building high-performance web applications." />
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="/favicon.png" />
 
-  <!-- Structured Data: JSON-LD Person Schema (Bridges 0xpamilerin & Real Name) -->
+  <!-- Structured Data: JSON-LD Person Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,37 +46,47 @@
     },
     "sameAs": [
       "https://github.com/0xpamilerin",
-      "https://www.linkedin.com/in/pamilerin-adeeko"
+      "https://www.linkedin.com/in/adeeko-pamilerin/"
     ]
   }
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     /* ===== RESET & BASE ===== */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
       --bg: #07080a;
-      --surface: rgba(255, 255, 255, 0.03);
-      --border: rgba(255, 255, 255, 0.06);
-      --text: #e8eaed;
-      --text-dim: rgba(255, 255, 255, 0.4);
+      --surface: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f1f5f9;
+      --text-dim: rgba(241, 245, 249, 0.72);
       --accent: #00e5ff;
       --accent-2: #7c4dff;
       --accent-3: #ff4081;
-      --glow: 0 0 40px rgba(0, 229, 255, 0.3), 0 0 80px rgba(0, 229, 255, 0.1);
-      --glow-purple: 0 0 40px rgba(124, 77, 255, 0.3), 0 0 80px rgba(124, 77, 255, 0.1);
     }
 
     html, body {
-      height: 100%;
+      min-height: 100svh;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', sans-serif;
-      overflow: hidden;
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    ::selection {
+      background: rgba(0, 229, 255, 0.25);
+      color: #ffffff;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
     /* ===== CANVAS BACKGROUND ===== */
@@ -84,6 +94,7 @@
       position: fixed;
       inset: 0;
       z-index: 0;
+      pointer-events: none;
     }
 
     /* ===== MAIN STAGE ===== */
@@ -94,38 +105,41 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 100vh;
-      gap: 2rem;
+      min-height: 100svh;
+      padding: 4.5rem 1.5rem 5rem;
+      gap: 1.5rem;
+      text-align: center;
     }
 
     /* ===== GEOMETRIC ORBIT ===== */
     .orbit-container {
       position: absolute;
-      width: 500px;
-      height: 500px;
+      width: min(500px, 90vw);
+      height: min(500px, 90vw);
       opacity: 0;
-      animation: fade-in 1.5s ease 0.3s forwards;
+      pointer-events: none;
+      animation: fade-in 0.9s ease 0.15s forwards;
     }
 
     .orbit-ring {
       position: absolute;
       inset: 0;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 50%;
-      animation: spin 20s linear infinite;
+      animation: spin 24s linear infinite;
     }
 
     .orbit-ring:nth-child(2) {
       inset: 40px;
-      animation-duration: 30s;
+      animation-duration: 34s;
       animation-direction: reverse;
-      border-color: rgba(124, 77, 255, 0.08);
+      border-color: rgba(124, 77, 255, 0.12);
     }
 
     .orbit-ring:nth-child(3) {
-      inset: 90px;
-      animation-duration: 25s;
-      border-color: rgba(0, 229, 255, 0.06);
+      inset: 88px;
+      animation-duration: 28s;
+      border-color: rgba(0, 229, 255, 0.1);
     }
 
     .orbit-dot {
@@ -134,33 +148,24 @@
       height: 6px;
       background: var(--accent);
       border-radius: 50%;
-      box-shadow: 0 0 12px var(--accent), 0 0 30px rgba(0, 229, 255, 0.4);
       top: -3px;
       left: 50%;
       transform: translateX(-50%);
     }
 
-    .orbit-ring:nth-child(2) .orbit-dot {
-      background: var(--accent-2);
-      box-shadow: 0 0 12px var(--accent-2), 0 0 30px rgba(124, 77, 255, 0.4);
-    }
-
-    .orbit-ring:nth-child(3) .orbit-dot {
-      background: var(--accent-3);
-      box-shadow: 0 0 12px var(--accent-3), 0 0 30px rgba(255, 64, 129, 0.4);
-    }
+    .orbit-ring:nth-child(2) .orbit-dot { background: var(--accent-2); }
+    .orbit-ring:nth-child(3) .orbit-dot { background: var(--accent-3); }
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* ===== GREETING LINE ===== */
     .greeting {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: var(--accent);
-      letter-spacing: 0.15em;
-      opacity: 0;
-      transform: translateY(20px);
-      animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1s forwards;
+      letter-spacing: 0.08em;
+      min-height: 1.5em;
+      animation: slide-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .greeting .cursor {
@@ -170,7 +175,7 @@
       background: var(--accent);
       margin-left: 4px;
       vertical-align: text-bottom;
-      animation: blink 0.8s step-end infinite;
+      animation: blink 0.9s step-end infinite;
     }
 
     @keyframes blink {
@@ -180,66 +185,40 @@
     /* ===== NAME ===== */
     .name-wrapper {
       position: relative;
-      opacity: 0;
-      transform: translateY(30px) scale(0.95);
-      animation: name-in 1s cubic-bezier(0.16, 1, 0.3, 1) 1.8s forwards;
+      animation: name-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
     }
 
     .name {
-      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.75rem, 8vw, 6.25rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #ffffff 0%, var(--accent) 50%, var(--accent-2) 100%);
-      background-size: 200% 200%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: gradient-shift 4s ease-in-out infinite;
-      filter: drop-shadow(0 0 30px rgba(0, 229, 255, 0.2));
-    }
-
-    .name-glow {
-      position: absolute;
-      inset: -20px;
-      background: radial-gradient(ellipse at center, rgba(0, 229, 255, 0.08) 0%, transparent 70%);
-      filter: blur(20px);
-      z-index: -1;
-      animation: pulse-glow 3s ease-in-out infinite;
-    }
-
-    @keyframes gradient-shift {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-
-    @keyframes pulse-glow {
-      0%, 100% { opacity: 0.5; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.1); }
+      line-height: 1.02;
+      color: #f8fafc;
     }
 
     /* ===== TITLE ===== */
     .title {
-      font-size: clamp(1rem, 2.5vw, 1.5rem);
-      font-weight: 300;
+      font-size: clamp(0.95rem, 2.2vw, 1.35rem);
+      font-weight: 500;
       color: var(--text-dim);
-      letter-spacing: 0.3em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      opacity: 0;
-      transform: translateY(20px);
-      animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 2.6s forwards;
+      animation: slide-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
     }
 
     /* ===== SKILL PILLS ===== */
     .skills {
       display: flex;
-      gap: 0.75rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
       justify-content: center;
-      max-width: 600px;
+      max-width: 620px;
+      animation: slide-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
     }
 
     .skill-pill {
-      padding: 0.5rem 1.25rem;
+      padding: 0.45rem 1.1rem;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.8rem;
       color: var(--text);
@@ -247,27 +226,13 @@
       border: 1px solid var(--border);
       border-radius: 100px;
       backdrop-filter: blur(10px);
-      opacity: 0;
-      transform: translateY(20px) scale(0.8);
-      transition: all 0.3s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
     .skill-pill:hover {
       border-color: var(--accent);
-      box-shadow: var(--glow);
-      transform: translateY(-2px) scale(1.05);
+      transform: translateY(-2px);
       color: var(--accent);
-    }
-
-    .skill-pill:nth-child(1) { animation: pill-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 3.2s forwards; }
-    .skill-pill:nth-child(2) { animation: pill-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 3.35s forwards; }
-    .skill-pill:nth-child(3) { animation: pill-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 3.5s forwards; }
-    .skill-pill:nth-child(4) { animation: pill-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 3.65s forwards; }
-    .skill-pill:nth-child(5) { animation: pill-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 3.8s forwards; }
-    .skill-pill:nth-child(6) { animation: pill-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 3.95s forwards; }
-
-    @keyframes pill-in {
-      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     /* ===== BOTTOM CTA ===== */
@@ -275,147 +240,119 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1rem;
-      opacity: 0;
-      transform: translateY(20px);
-      animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 4.5s forwards;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+      animation: slide-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
     }
 
     .cta-btn {
       position: relative;
-      display: inline-block;
-      padding: 0.9rem 2.5rem;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.85rem 2.35rem;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.95rem;
       font-weight: 600;
-      color: var(--bg);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border: none;
+      color: #07080a;
+      background: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 100px;
       cursor: pointer;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.02em;
       text-decoration: none;
-      overflow: hidden;
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .cta-btn::before {
-      content: '';
-      position: absolute;
-      inset: -2px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
-      border-radius: inherit;
-      z-index: -1;
-      filter: blur(12px);
-      opacity: 0;
-      transition: opacity 0.4s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .cta-btn:hover {
-      transform: translateY(-2px) scale(1.05);
-    }
-
-    .cta-btn:hover::before {
-      opacity: 1;
+      transform: translateY(-2px);
+      background: var(--accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
     }
 
     .cta-hint {
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       color: var(--text-dim);
-      letter-spacing: 0.1em;
+      letter-spacing: 0.06em;
     }
 
     /* ===== CORNER CODE BLOCKS ===== */
     .code-block {
-      position: absolute;
+      position: fixed;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      line-height: 1.8;
-      color: rgba(255, 255, 255, 0.12);
+      font-size: 0.72rem;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.18);
       white-space: pre;
       pointer-events: none;
       opacity: 0;
-      animation: fade-in 2s ease 0.5s forwards;
+      animation: fade-in 1.2s ease 0.4s forwards;
     }
 
     .code-block.top-left {
-      top: 2rem;
-      left: 2rem;
+      top: 1.75rem;
+      left: 1.75rem;
     }
 
     .code-block.bottom-right {
-      bottom: 2rem;
-      right: 2rem;
+      bottom: 2.75rem;
+      right: 1.75rem;
       text-align: right;
     }
 
-    .code-block .highlight {
-      color: rgba(0, 229, 255, 0.25);
-    }
+    .code-block .highlight { color: rgba(0, 229, 255, 0.35); }
+    .code-block .purple { color: rgba(124, 77, 255, 0.4); }
+    .code-block .pink { color: rgba(255, 64, 129, 0.38); }
 
-    .code-block .purple {
-      color: rgba(124, 77, 255, 0.25);
-    }
-
-    .code-block .pink {
-      color: rgba(255, 64, 129, 0.25);
+    @media (max-width: 768px) {
+      .code-block { display: none; }
     }
 
     /* ===== STATUS BAR ===== */
     .status-bar {
-      position: absolute;
-      bottom: 1.5rem;
-      left: 50%;
-      transform: translateX(-50%);
+      position: relative;
+      z-index: 1;
+      padding: 0 1rem 1.5rem;
       display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       align-items: center;
-      gap: 1.5rem;
+      gap: 0.75rem 1.25rem;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
+      font-size: 0.75rem;
       color: var(--text-dim);
-      opacity: 0;
-      animation: fade-in 1s ease 5s forwards;
+      animation: fade-in 0.8s ease 0.5s both;
     }
 
     .status-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       background: #00e676;
       border-radius: 50%;
-      box-shadow: 0 0 8px rgba(0, 230, 118, 0.5);
       animation: pulse-dot 2s ease-in-out infinite;
     }
 
     @keyframes pulse-dot {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
+      50% { opacity: 0.45; }
     }
 
     /* ===== SHARED KEYFRAMES ===== */
     @keyframes slide-up {
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes fade-in {
+      from { opacity: 0; }
       to { opacity: 1; }
     }
 
     @keyframes name-in {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    /* ===== GLITCH EFFECT ON NAME ===== */
-    .name-wrapper:hover .name {
-      animation: glitch 0.3s ease forwards, gradient-shift 4s ease-in-out infinite;
-    }
-
-    @keyframes glitch {
-      0% { transform: translate(0); }
-      20% { transform: translate(-3px, 3px); }
-      40% { transform: translate(3px, -3px); }
-      60% { transform: translate(-2px, -2px); }
-      80% { transform: translate(2px, 2px); }
-      100% { transform: translate(0); }
     }
 
     /* ===== SCANLINE OVERLAY ===== */
@@ -436,11 +373,11 @@
     /* ===== REPLAY BUTTON ===== */
     .replay-btn {
       position: fixed;
-      top: 1.5rem;
-      right: 1.5rem;
+      top: 1.25rem;
+      right: 1.25rem;
       z-index: 10;
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -449,102 +386,122 @@
       border-radius: 50%;
       color: var(--text-dim);
       cursor: pointer;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       backdrop-filter: blur(10px);
-      transition: all 0.3s ease;
-      opacity: 0;
-      animation: fade-in 1s ease 5.5s forwards;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
 
     .replay-btn:hover {
       border-color: var(--accent);
       color: var(--accent);
-      box-shadow: var(--glow);
+      transform: translateY(-1px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .orbit-container,
+      .code-block {
+        opacity: 1;
+      }
     }
   </style>
 </head>
 <body>
 
   <!-- Particle Background -->
-  <canvas id="particle-canvas"></canvas>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
   <!-- Scanline overlay -->
-  <div class="scanlines"></div>
+  <div class="scanlines" aria-hidden="true"></div>
 
   <!-- Replay button -->
-  <button class="replay-btn" id="replay-btn" title="Replay Animation">↻</button>
+  <button type="button" class="replay-btn" id="replay-btn" title="Replay intro animation" aria-label="Replay intro animation">↻</button>
 
   <!-- Decorative code snippets -->
-  <div class="code-block top-left">
+  <div class="code-block top-left" id="code-top-left" aria-hidden="true">
 <span class="purple">const</span> <span class="highlight">developer</span> = {
-  name: <span class="pink">"0xpamilerin"</span>,
-  role: <span class="pink">"Frontend Engineer"</span>,
-  passion: <span class="pink">"Pixel Perfect UI"</span>,
+  name: <span class="pink">"{{ profile.splash.codeTopLeft.name or '0xpamilerin' }}"</span>,
+  role: <span class="pink">"{{ profile.splash.codeTopLeft.role or 'Frontend Engineer' }}"</span>,
+  passion: <span class="pink">"{{ profile.splash.codeTopLeft.passion or 'Pixel Perfect UI' }}"</span>,
 };</div>
 
-  <div class="code-block bottom-right">
+  <div class="code-block bottom-right" id="code-bottom-right" aria-hidden="true">
 <span class="highlight">@keyframes</span> <span class="purple">create</span> {
-  <span class="pink">from</span> { vision: <span class="highlight">idea</span>; }
-  <span class="pink">to</span>   { reality: <span class="highlight">shipped</span>; }
+  <span class="pink">from</span> { {{ profile.splash.codeBottomRight.fromKey or 'vision' }}: <span class="highlight">{{ profile.splash.codeBottomRight.fromVal or 'idea' }}</span>; }
+  <span class="pink">to</span>   { {{ profile.splash.codeBottomRight.toKey or 'reality' }}: <span class="highlight">{{ profile.splash.codeBottomRight.toVal or 'shipped' }}</span>; }
 }</div>
 
   <!-- Main content -->
-  <div class="stage">
+  <main class="stage">
     <!-- Orbiting rings -->
-    <div class="orbit-container">
+    <div class="orbit-container" aria-hidden="true">
       <div class="orbit-ring"><div class="orbit-dot"></div></div>
       <div class="orbit-ring"><div class="orbit-dot"></div></div>
       <div class="orbit-ring"><div class="orbit-dot"></div></div>
     </div>
 
     <!-- Greeting -->
-    <div class="greeting">
-      <span id="typed-text"></span><span class="cursor"></span>
+    <div class="greeting" aria-live="polite">
+      <span id="typed-text">{{ profile.splash.greeting or '> Hello, World. I build interfaces.' }}</span><span class="cursor" aria-hidden="true"></span>
     </div>
 
     <!-- Name -->
     <div class="name-wrapper">
-      <div class="name-glow"></div>
-      <h1 class="name">0xpamilerin</h1>
+      <h1 class="name" id="splash-name">{{ profile.splash.displayName or '0xpamilerin' }}</h1>
     </div>
 
     <!-- Title -->
-    <p class="title">Frontend Developer &amp; UI Engineer</p>
+    <p class="title" id="splash-title">{{ profile.splash.title or 'Frontend Developer & UI Engineer' }}</p>
 
     <!-- Skills -->
-    <div class="skills">
-      <span class="skill-pill">React</span>
-      <span class="skill-pill">JavaScript</span>
-      <span class="skill-pill">Tailwind CSS</span>
-      <span class="skill-pill">Framer Motion</span>
-      <span class="skill-pill">UI/UX Design</span>
-      <span class="skill-pill">Instructional Designer</span>
-    </div>
+    <ul class="skills" id="splash-skills" aria-label="Core skills">
+      {% for s in profile.splash.skills %}
+      <li class="skill-pill">{{ s }}</li>
+      {% endfor %}
+    </ul>
 
     <!-- CTA -->
     <div class="cta-section">
-      <a href="/portfolio/" class="cta-btn">Enter Portfolio</a>
-      <span class="cta-hint">View my projects</span>
+      <a href="{{ (profile.splash.ctaHref or '/portfolio/') | safeUrl }}" id="splash-cta" class="cta-btn">{{ profile.splash.ctaLabel or 'Enter Portfolio' }}</a>
+      <span class="cta-hint" id="splash-cta-hint">{{ profile.splash.ctaHint or 'View my projects' }}</span>
     </div>
-  </div>
+  </main>
 
   <!-- Status bar -->
-  <div class="status-bar">
-    <span class="status-dot"></span>
-    <span>Available for hire</span>
-    <span>·</span>
-    <span>Ibadan, Nigeria 🇳🇬</span>
-    <span>·</span>
-    <span>v1.0.0</span>
-  </div>
+  <footer class="status-bar" id="splash-status">
+    <span class="status-dot" aria-hidden="true"></span>
+    <span id="splash-status-text">{{ profile.splash.statusText or 'Available for hire' }}</span>
+    <span aria-hidden="true">·</span>
+    <span id="splash-location">{{ profile.splash.locationText or 'Ibadan, Nigeria 🇳🇬' }}</span>
+    <span aria-hidden="true">·</span>
+    <span id="splash-version">{{ profile.splash.version or 'v1.0.0' }}</span>
+  </footer>
 
   <script>
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function safeUrl(raw) {
+      const val = String(raw ?? '').trim();
+      if (!val) return '#';
+      if (val.startsWith('/') || val.startsWith('#')) return val;
+      try {
+        const u = new URL(val, window.location.origin);
+        if (u.protocol === 'http:' || u.protocol === 'https:' || u.protocol === 'mailto:') return val;
+      } catch {}
+      return '#';
+    }
+
     // ===== PARTICLE SYSTEM =====
     const canvas = document.getElementById('particle-canvas');
     const ctx = canvas.getContext('2d');
-
     let particles = [];
     let mouse = { x: null, y: null };
+    let rafId = null;
 
     function resize() {
       canvas.width = window.innerWidth;
@@ -553,10 +510,6 @@
 
     resize();
     window.addEventListener('resize', resize);
-    window.addEventListener('mousemove', e => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    });
 
     class Particle {
       constructor() {
@@ -569,7 +522,7 @@
         this.size = Math.random() * 1.5 + 0.5;
         this.speedX = (Math.random() - 0.5) * 0.3;
         this.speedY = (Math.random() - 0.5) * 0.3;
-        this.opacity = Math.random() * 0.5 + 0.1;
+        this.opacity = Math.random() * 0.45 + 0.1;
         this.color = Math.random() > 0.7
           ? (Math.random() > 0.5 ? '0, 229, 255' : '124, 77, 255')
           : '255, 255, 255';
@@ -579,15 +532,14 @@
         this.x += this.speedX;
         this.y += this.speedY;
 
-        // Mouse interaction
         if (mouse.x !== null) {
           const dx = mouse.x - this.x;
           const dy = mouse.y - this.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
+          if (dist < 120 && dist > 0) {
             const force = (120 - dist) / 120;
-            this.x -= (dx / dist) * force * 1.5;
-            this.y -= (dy / dist) * force * 1.5;
+            this.x -= (dx / dist) * force * 1.4;
+            this.y -= (dy / dist) * force * 1.4;
           }
         }
 
@@ -603,21 +555,20 @@
       }
     }
 
-    // Initialize particles
-    const particleCount = Math.min(120, Math.floor((canvas.width * canvas.height) / 12000));
+    const particleCount = Math.min(90, Math.floor((canvas.width * canvas.height) / 16000));
     for (let i = 0; i < particleCount; i++) {
       particles.push(new Particle());
     }
 
     function drawConnections() {
+      const maxDistSq = 150 * 150;
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < 150) {
-            const opacity = (1 - dist / 150) * 0.08;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < maxDistSq) {
+            const opacity = (1 - Math.sqrt(distSq) / 150) * 0.08;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
@@ -629,42 +580,131 @@
       }
     }
 
-    function animate() {
+    function renderParticlesOnce() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => p.draw());
+      drawConnections();
+    }
 
-      particles.forEach(p => {
+    function animate() {
+      if (document.hidden || prefersReducedMotion) {
+        rafId = null;
+        return;
+      }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
         p.update();
         p.draw();
       });
-
       drawConnections();
-      requestAnimationFrame(animate);
+      rafId = requestAnimationFrame(animate);
     }
 
-    animate();
+    if (prefersReducedMotion) {
+      renderParticlesOnce();
+    } else {
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      }, { passive: true });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !rafId) {
+          animate();
+        }
+      });
+      animate();
+    }
 
     // ===== TYPING EFFECT =====
     const typedText = document.getElementById('typed-text');
-    const textToType = '> Hello, World. I build interfaces.';
-    let charIndex = 0;
+    let textToType = typedText.textContent || '> Hello, World. I build interfaces.';
+    let typingTimer = null;
 
-    function typeChar() {
-      if (charIndex < textToType.length) {
-        typedText.textContent += textToType[charIndex];
-        charIndex++;
-        setTimeout(typeChar, 50 + Math.random() * 40);
+    function runTypingEffect(text) {
+      clearTimeout(typingTimer);
+      if (prefersReducedMotion) {
+        typedText.textContent = text;
+        return;
       }
+      typedText.textContent = '';
+      let charIndex = 0;
+      function step() {
+        if (charIndex < text.length) {
+          typedText.textContent += text[charIndex];
+          charIndex++;
+          typingTimer = setTimeout(step, 28 + Math.random() * 24);
+        }
+      }
+      step();
     }
 
-    // Start typing after the greeting element animates in
-    setTimeout(typeChar, 1200);
+    runTypingEffect(textToType);
+
+    // ===== LIVE DRAFT PREVIEW OVERRIDE (from Admin Studio) =====
+    (function hydratePreviewSplash() {
+      if (localStorage.getItem('oxp_portfolio_preview_enabled') !== 'true') return;
+      let previewData = null;
+      try {
+        const raw = localStorage.getItem('oxp_portfolio_preview');
+        if (raw) previewData = JSON.parse(raw);
+      } catch {}
+      if (!previewData) return;
+
+      function escText(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      if (previewData.seo?.title) document.title = previewData.seo.title;
+      const splash = previewData.splash;
+      if (!splash) return;
+
+      if (splash.greeting) {
+        textToType = splash.greeting;
+        runTypingEffect(textToType);
+      }
+      if (splash.displayName) document.getElementById('splash-name').textContent = splash.displayName;
+      if (splash.title) document.getElementById('splash-title').textContent = splash.title;
+      if (Array.isArray(splash.skills)) {
+        document.getElementById('splash-skills').innerHTML = splash.skills
+          .map((s) => `<li class="skill-pill">${escText(s)}</li>`)
+          .join('');
+      }
+      const ctaEl = document.getElementById('splash-cta');
+      if (ctaEl) {
+        if (splash.ctaLabel) ctaEl.textContent = splash.ctaLabel;
+        if (splash.ctaHref) ctaEl.setAttribute('href', safeUrl(splash.ctaHref));
+      }
+      if (splash.ctaHint) document.getElementById('splash-cta-hint').textContent = splash.ctaHint;
+      if (splash.statusText) document.getElementById('splash-status-text').textContent = splash.statusText;
+      if (splash.locationText) document.getElementById('splash-location').textContent = splash.locationText;
+      if (splash.version) document.getElementById('splash-version').textContent = splash.version;
+
+      if (splash.codeTopLeft) {
+        const tl = splash.codeTopLeft;
+        document.getElementById('code-top-left').innerHTML =
+          `<span class="purple">const</span> <span class="highlight">developer</span> = {\n` +
+          `  name: <span class="pink">"${escText(tl.name || '')}"</span>,\n` +
+          `  role: <span class="pink">"${escText(tl.role || '')}"</span>,\n` +
+          `  passion: <span class="pink">"${escText(tl.passion || '')}"</span>,\n` +
+          `};`;
+      }
+      if (splash.codeBottomRight) {
+        const br = splash.codeBottomRight;
+        document.getElementById('code-bottom-right').innerHTML =
+          `<span class="highlight">@keyframes</span> <span class="purple">create</span> {\n` +
+          `  <span class="pink">from</span> { ${escText(br.fromKey || 'vision')}: <span class="highlight">${escText(br.fromVal || 'idea')}</span>; }\n` +
+          `  <span class="pink">to</span>   { ${escText(br.toKey || 'reality')}: <span class="highlight">${escText(br.toVal || 'shipped')}</span>; }\n` +
+          `}`;
+      }
+    })();
 
     // ===== REPLAY BUTTON =====
     document.getElementById('replay-btn').addEventListener('click', () => {
-      document.body.style.opacity = '0';
-      setTimeout(() => {
-        location.reload();
-      }, 300);
+      runTypingEffect(textToType);
     });
   </script>
 </body>

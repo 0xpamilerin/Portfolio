@@ -3,15 +3,91 @@
     "schemaVersion": "1.0.0",
     "generatedAt": "2025-09-17"
   },
+  "seo": {
+    "title": "0xpamilerin | Pamilerin Adeeko - Front-End Developer",
+    "description": "Portfolio of Pamilerin Adeeko (0xpamilerin), a front-end developer based in Ibadan, Nigeria specializing in React, JavaScript, Tailwind CSS, and building interactive web applications.",
+    "keywords": "Pamilerin Adeeko, 0xpamilerin, Front-End Developer, UI Engineer, React Developer Nigeria, Web Developer Ibadan"
+  },
+  "splash": {
+    "greeting": "> Hello, World. I build interfaces.",
+    "displayName": "0xpamilerin",
+    "title": "Frontend Developer & UI Engineer",
+    "skills": [
+      "React",
+      "JavaScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "UI/UX Design",
+      "Instructional Designer"
+    ],
+    "ctaLabel": "Enter Portfolio",
+    "ctaHref": "/portfolio/",
+    "ctaHint": "View my projects",
+    "statusText": "Available for hire",
+    "locationText": "Ibadan, Nigeria 🇳🇬",
+    "version": "v1.0.0",
+    "codeTopLeft": {
+      "name": "0xpamilerin",
+      "role": "Frontend Engineer",
+      "passion": "Pixel Perfect UI"
+    },
+    "codeBottomRight": {
+      "fromKey": "vision",
+      "fromVal": "idea",
+      "toKey": "reality",
+      "toVal": "shipped"
+    }
+  },
+  "navigation": {
+    "brand": "0xPamilerin",
+    "links": [
+      { "label": "Experience", "href": "#experience" },
+      { "label": "Education", "href": "#education" },
+      { "label": "Projects", "href": "#projects" },
+      { "label": "Skills", "href": "#skills" },
+      { "label": "Courses", "href": "#courses" }
+    ],
+    "blogButton": {
+      "label": "Blog (Coming Soon)",
+      "href": "javascript:void(0)",
+      "disabled": true,
+      "title": "Blog is currently under construction"
+    }
+  },
+  "sectionTitles": {
+    "personal": "Personal Details",
+    "socials": "Socials",
+    "languages": "Languages",
+    "hobbies": "Hobbies",
+    "experience": "Experience",
+    "education": "Education",
+    "projects": "Projects",
+    "skills": "Skills & Expertise",
+    "courses": "Courses & Certifications"
+  },
   "profile": {
     "name": "Pamilerin Adeeko",
     "handle": "0xpamilerin",
     "role": "Frontend Developer & UI Engineer",
     "photo": {
       "src": "/assets/logos/oxpam.jpeg",
-      "alt": "Portrait of Pamilerin Adeeko (0xpamilerin)"
+      "alt": "Portrait of Pamilerin Adeeko (0xpamilerin)",
+      "objectPosition": "center 92%",
+      "scale": 1.7
     },
     "summary": "I’m a passionate front-end developer and cinematographer dedicated to creating visually engaging stories and seamless digital experiences."
+  },
+  "heroCta": {
+    "primary": {
+      "label": "View Projects ↓",
+      "href": "#projects"
+    },
+    "secondary": {
+      "label": "Blog (Coming Soon)",
+      "href": "javascript:void(0)",
+      "disabled": true,
+      "title": "Blog is currently under construction"
+    }
   },
   "personalDetails": {
     "email": "adeekopamilerin31@gmail.com",
@@ -20,7 +96,7 @@
     "address": "Ibadan, Nigeria"
   },
   "socials": [
-    { "platform": "Instagram", "handle": "@0xpamilerin", "url": "https://instagram.com/0xpamilerin", "icon": "/assets/icons/inst.jpg" },
+    { "platform": "Instagram", "handle": "@0xpamilerin", "url": "https://instagram.com/0xpamilerin", "icon": "/assets/icons/instagram.svg" },
     { "platform": "Twitter",   "handle": "@0xpamilerin", "url": "https://x.com/0xpamilerin", "icon": "/assets/icons/twitter.svg" },
     { "platform": "TikTok",    "handle": "@0xpamilerin", "url": "https://www.tiktok.com/@0xpamilerin", "icon": "/assets/icons/tiktok.svg" },
     { "platform": "LinkedIn",  "handle": "adeeko-pamilerin",  "url": "https://www.linkedin.com/in/adeeko-pamilerin/", "icon": "/assets/icons/linkedin.svg" }
@@ -83,7 +159,7 @@
   "projects": [
     {
       "title": "Aura Holistic & Wellness",
-      "coverImage": { "src": "/assets/projects/aura.png", "alt": "Aura Holistic & Wellness platform interface" },
+      "coverImage": { "src": "/assets/projects/aura.jpg", "alt": "Aura Holistic & Wellness platform interface" },
       "summary": "Modern multi-page web platform for a traditional wellness clinic. Includes a multi-step appointment booking wizard with live time-slot selection, a dynamic botanical catalogue with real-time search across 70+ products, and responsive healthcare UI/UX.",
       "tags": ["JavaScript", "HTML5", "CSS3", "UI/UX Design", "Responsive Web"],
       "links": [
@@ -93,7 +169,7 @@
     },
     {
       "title": "GuezIt",
-      "coverImage": { "src": "/assets/projects/guess-thumbnail.jpg", "alt": "Dashboard components laid out on a workspace" },
+      "coverImage": { "src": "/assets/projects/guess-thumbnail.jpg", "alt": "GuezIt interactive number guessing game web interface" },
       "summary": "A Guess Game built with JavaScript is an interactive web app where players try to guess a randomly generated number within a set range, receiving feedback like “Too high” or “Too low” until they guess correctly.",
       "tags": ["JavaScript", "Tailwind CSS", "Web Game"],
       "links": [
@@ -103,7 +179,7 @@
     },
     {
       "title": "PamBite",
-      "coverImage": { "src": "/assets/projects/food.jpg", "alt": "Map interface showing Lagos markets with pins" },
+      "coverImage": { "src": "/assets/projects/food.jpg", "alt": "PamBite food ordering web application interface" },
       "summary": "PamBite delivers high-quality, flavorful meals designed to satisfy every taste. We blend creativity, freshness, and passion into every dish.",
       "tags": ["Food Ordering", "Cart System", "User-Friendly", "Responsive Design"],
       "links": [
@@ -113,7 +189,7 @@
     },
     {
       "title": "0xPamFlix",
-      "coverImage": { "src": "/assets/projects/preview.jpg", "alt": "Mobile screens showing transit schedules and route chips" },
+      "coverImage": { "src": "/assets/projects/preview.jpg", "alt": "0xPamFlix movie discovery and API showcase interface" },
       "summary": "Built by 0xpamilerin, this site showcases a simple demonstration of movie API integration, highlighting how real-time data can power dynamic web content.",
       "tags": ["UI/UX", "Movie-API", "Frontend", "Netlify"],
       "links": [
@@ -163,6 +239,9 @@
       "endDate": "2025-10"
     }
   ],
+  "footer": {
+    "text": ""
+  },
   "settings": {
     "primaryColor": "#5B6DFF",
     "accentColor": "#E9ECF8",

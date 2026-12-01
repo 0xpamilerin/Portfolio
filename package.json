@@ -18,9 +18,5 @@
     "concurrently": "^10.0.3",
     "luxon": "^3.7.2",
     "tailwindcss": "^4.2.2"
-  },
-  "dependencies": {
-    "jsdom": "^29.1.1",
-    "puppeteer": "^25.2.1"
   }
 }

@@ -7,24 +7,24 @@ permalink: /portfolio/index.html
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  
+
   <!-- Primary SEO Metadata -->
-  <title>0xpamilerin | Pamilerin Adeeko - Front-End Developer</title>
+  <title>{{ profile.seo.title or "0xpamilerin | Pamilerin Adeeko - Front-End Developer" }}</title>
   <meta name="description"
-    content="Portfolio of Pamilerin Adeeko (0xpamilerin), a front-end developer based in Ibadan, Nigeria specializing in React, JavaScript, Tailwind CSS, and building interactive web applications." />
-  <meta name="keywords" content="Pamilerin Adeeko, 0xpamilerin, Front-End Developer, UI Engineer, React Developer Nigeria, Web Developer Ibadan" />
+    content="{{ profile.seo.description or 'Portfolio of Pamilerin Adeeko (0xpamilerin), a front-end developer based in Ibadan, Nigeria.' }}" />
+  <meta name="keywords" content="{{ profile.seo.keywords or 'Pamilerin Adeeko, 0xpamilerin, Front-End Developer, UI Engineer' }}" />
   <meta name="author" content="Pamilerin Adeeko" />
   <link rel="canonical" href="https://0xpamilerin.netlify.app/portfolio/" />
 
   <!-- Open Graph / Social Media Previews -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://0xpamilerin.netlify.app/portfolio/" />
-  <meta property="og:title" content="0xpamilerin | Pamilerin Adeeko - Front-End Developer" />
-  <meta property="og:description" content="Explore the portfolio of 0xpamilerin, showcasing modern web development projects built with React, Tailwind CSS, and Supabase." />
-  
+  <meta property="og:title" content="{{ profile.seo.title or '0xpamilerin | Pamilerin Adeeko - Front-End Developer' }}" />
+  <meta property="og:description" content="{{ profile.seo.description or 'Explore the portfolio of 0xpamilerin, showcasing modern web development projects.' }}" />
+
   <!-- Twitter Card Data -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="0xpamilerin | Pamilerin Adeeko - Front-End Developer" />
+  <meta name="twitter:title" content="{{ profile.seo.title or '0xpamilerin | Pamilerin Adeeko - Front-End Developer' }}" />
   <meta name="twitter:description" content="Front-End Developer and UI Engineer building high-performance web applications." />
 
   <!-- Structured Data: JSON-LD Person Schema -->
@@ -47,18 +47,31 @@ permalink: /portfolio/index.html
     },
     "sameAs": [
       "https://github.com/0xpamilerin",
-      "https://www.linkedin.com/in/pamilerin-adeeko"
+      "https://www.linkedin.com/in/adeeko-pamilerin/"
     ]
   }
   </script>
 
   <script defer data-domain="0xpamilerin.com" src="https://plausible.io/js/script.js"></script>
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    :root {
+      --portfolio-primary: {{ profile.settings.primaryColor or "#5B6DFF" }};
+      --portfolio-accent: {{ profile.settings.accentColor or "#E9ECF8" }};
+    }
+  </style>
+  <script src="/theme.js"></script>
 </head>
 
 <body class="font-sans antialiased">
-  <script src="/theme.js"></script>
+  {% set dateFmt = profile.settings.dateFormat or "MMM yyyy" %}
+  {% set titles = profile.sectionTitles or {} %}
+  {% set nav = profile.navigation or {} %}
+  {% set blogBtn = nav.blogButton or {} %}
+  {% set heroCta = profile.heroCta or {} %}
+  {% set primaryCta = heroCta.primary or { label: "View Projects ↓", href: "#projects" } %}
+  {% set secondaryCta = heroCta.secondary or { label: "Blog (Coming Soon)", disabled: true, title: "Blog is currently under construction" } %}
 
   <!-- ══════════════════════════════════════
          NAVIGATION BAR
@@ -66,33 +79,34 @@ permalink: /portfolio/index.html
   <nav id="main-nav" aria-label="Main navigation">
     <div class="max-w-[1536px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
 
-      <a href="#hero" class="nav-brand">0xPamilerin</a>
+      <a href="#hero" id="nav-brand" class="nav-brand">{{ nav.brand or "0xPamilerin" }}</a>
 
       <!-- Desktop links -->
-      <ul class="hidden md:flex items-center gap-1">
-        <li><a href="#experience" class="nav-link">Experience</a></li>
-        <li><a href="#education" class="nav-link">Education</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#courses" class="nav-link">Courses</a></li>
+      <ul id="desktop-nav-links" class="hidden md:flex items-center gap-1">
+        {% for item in nav.links %}
+        <li><a href="{{ item.href | safeUrl }}" class="nav-link">{{ item.label }}</a></li>
+        {% endfor %}
         <li>
-          <a href="javascript:void(0)" class="nav-blog-btn opacity-50 cursor-not-allowed"
-            title="Blog is currently under construction">Blog (Coming Soon)</a>
+          {% if blogBtn.disabled %}
+          <span class="nav-blog-btn opacity-55 cursor-not-allowed" aria-disabled="true" title="{{ blogBtn.title or 'Blog is currently under construction' }}">{{ blogBtn.label or "Blog (Coming Soon)" }}</span>
+          {% else %}
+          <a href="{{ (blogBtn.href or '/blog/') | safeUrl }}" class="nav-blog-btn">{{ blogBtn.label or "Blog" }}</a>
+          {% endif %}
         </li>
       </ul>
 
       <!-- Right controls -->
       <div class="flex items-center gap-2">
-        <button
-          class="theme-toggle-btn p-2.5 rounded-full bg-gray-100 dark:bg-slate-800/80 text-gray-800 dark:text-gray-200 hover:scale-110 transition-transform"
+        <button type="button"
+          class="theme-toggle-btn min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-gray-100 dark:bg-zinc-800/80 text-gray-800 dark:text-zinc-200 hover:scale-105 transition-transform {% if profile.settings.enableDarkMode === false %}hidden{% endif %}"
           aria-label="Toggle Dark Mode">
           <span class="dark:hidden text-base leading-none block">🌙</span>
           <span class="hidden dark:block text-base leading-none">☀️</span>
         </button>
-        <button id="nav-hamburger"
-          class="md:hidden p-2.5 rounded-full bg-gray-100 dark:bg-slate-800/80 text-gray-800 dark:text-gray-200 hover:scale-110 transition-transform"
+        <button type="button" id="nav-hamburger"
+          class="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-gray-100 dark:bg-zinc-800/80 text-gray-800 dark:text-zinc-200 hover:scale-105 transition-transform"
           aria-label="Toggle menu" aria-expanded="false">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
@@ -100,15 +114,18 @@ permalink: /portfolio/index.html
     </div>
 
     <!-- Mobile dropdown -->
-    <div id="mobile-menu" class="mobile-menu hidden md:hidden border-t border-gray-100 dark:border-slate-800">
-      <ul class="flex flex-col px-6 py-3 gap-1">
-        <li><a href="#experience" class="nav-link mobile-nav-link block py-2">Experience</a></li>
-        <li><a href="#education" class="nav-link mobile-nav-link block py-2">Education</a></li>
-        <li><a href="#projects" class="nav-link mobile-nav-link block py-2">Projects</a></li>
-        <li><a href="#skills" class="nav-link mobile-nav-link block py-2">Skills</a></li>
-        <li><a href="#courses" class="nav-link mobile-nav-link block py-2">Courses</a></li>
-        <li><a href="javascript:void(0)" class="nav-link mobile-nav-link block py-2 opacity-50 cursor-not-allowed"
-            title="Blog is currently under construction">Blog (Coming Soon)</a></li>
+    <div id="mobile-menu" class="mobile-menu hidden md:hidden border-t border-gray-100 dark:border-zinc-800">
+      <ul id="mobile-nav-links" class="flex flex-col px-6 py-3 gap-1">
+        {% for item in nav.links %}
+        <li><a href="{{ item.href | safeUrl }}" class="nav-link mobile-nav-link">{{ item.label }}</a></li>
+        {% endfor %}
+        <li>
+          {% if blogBtn.disabled %}
+          <span class="nav-link mobile-nav-link opacity-55 cursor-not-allowed" aria-disabled="true" title="{{ blogBtn.title or 'Blog is currently under construction' }}">{{ blogBtn.label or "Blog (Coming Soon)" }}</span>
+          {% else %}
+          <a href="{{ (blogBtn.href or '/blog/') | safeUrl }}" class="nav-link mobile-nav-link">{{ blogBtn.label or "Blog" }}</a>
+          {% endif %}
+        </li>
       </ul>
     </div>
   </nav>
@@ -117,6 +134,31 @@ permalink: /portfolio/index.html
          HERO
     ══════════════════════════════════════ -->
   <header id="hero" class="hero-section flex flex-col items-center justify-center text-center px-4">
+    <div class="hero-content">
+      <div class="profile-ring">
+        <div class="w-36 h-36 rounded-full overflow-hidden relative bg-zinc-200 dark:bg-zinc-800">
+          <img
+            src="{{ profile.profile.photo.src }}"
+            alt="{{ profile.profile.photo.alt or profile.profile.name }}"
+            width="144"
+            height="144"
+            class="w-full h-full object-cover"
+            style="object-position: {{ profile.profile.photo.objectPosition or 'center 92%' }}; transform: scale({{ profile.profile.photo.scale or 1.7 }});"
+          />
+        </div>
+      </div>
+      <h1 class="hero-name">{{ profile.profile.name }}</h1>
+      <p class="hero-role">{{ profile.profile.role }}</p>
+      <p class="hero-summary">{{ profile.profile.summary }}</p>
+      <div class="hero-cta">
+        <a href="{{ primaryCta.href | safeUrl }}" class="hero-btn-primary">{{ primaryCta.label }}</a>
+        {% if secondaryCta.disabled %}
+        <span class="hero-btn-secondary opacity-55 cursor-not-allowed" aria-disabled="true" title="{{ secondaryCta.title or '' }}">{{ secondaryCta.label }}</span>
+        {% else %}
+        <a href="{{ (secondaryCta.href or '/blog/') | safeUrl }}" class="hero-btn-secondary">{{ secondaryCta.label }}</a>
+        {% endif %}
+      </div>
+    </div>
   </header>
 
   <!-- ══════════════════════════════════════
@@ -126,27 +168,213 @@ permalink: /portfolio/index.html
 
     <!-- Sidebar -->
     <aside id="sidebar"
-      class="w-full md:w-80 lg:w-96 shrink-0 text-gray-900 dark:text-gray-200 md:sticky md:top-20 md:self-start md:max-h-[calc(100vh-5.5rem)] md:overflow-y-auto">
-      <section id="personal" class="space-y-2"></section>
-      <section id="socials" class="space-y-2"></section>
-      <section id="languages" class="space-y-2"></section>
-      <section id="hobbies" class="space-y-2"></section>
+      class="w-full md:w-80 lg:w-96 shrink-0 text-gray-900 dark:text-zinc-200 md:sticky md:top-20 md:self-start md:max-h-[calc(100vh-5.5rem)] md:overflow-y-auto">
+      <section id="personal" class="space-y-2">
+        <h2 class="sidebar-heading">{{ titles.personal or "Personal Details" }}</h2>
+        <ul class="space-y-2">
+          {% if profile.personalDetails.email %}
+          <li class="sidebar-item">
+            <span class="sidebar-icon" aria-hidden="true">✉️</span>
+            <a href="mailto:{{ profile.personalDetails.email }}" class="sidebar-link break-all">{{ profile.personalDetails.email }}</a>
+          </li>
+          {% endif %}
+          {% if profile.personalDetails.website %}
+          <li class="sidebar-item">
+            <span class="sidebar-icon" aria-hidden="true">🌐</span>
+            <a href="{{ profile.personalDetails.website | safeUrl }}" target="_blank" rel="noopener noreferrer" class="sidebar-link break-all">{{ profile.personalDetails.website }}</a>
+          </li>
+          {% endif %}
+          {% if profile.personalDetails.phone %}
+          <li class="sidebar-item">
+            <span class="sidebar-icon" aria-hidden="true">📞</span>
+            <span>{{ profile.personalDetails.phone }}</span>
+          </li>
+          {% endif %}
+          {% if profile.personalDetails.address %}
+          <li class="sidebar-item">
+            <span class="sidebar-icon" aria-hidden="true">📍</span>
+            <span>{{ profile.personalDetails.address }}</span>
+          </li>
+          {% endif %}
+        </ul>
+      </section>
+
+      <section id="socials" class="space-y-2">
+        <h2 class="sidebar-heading">{{ titles.socials or "Socials" }}</h2>
+        <ul class="flex flex-col gap-3">
+          {% for s in profile.socials %}
+          <li class="flex items-center gap-3">
+            {% if s.icon %}
+            <img src="{{ s.icon }}" alt="" width="20" height="20" loading="lazy" class="w-5 h-5 object-contain rounded shrink-0" />
+            {% endif %}
+            <a href="{{ s.url | safeUrl }}" target="_blank" rel="noopener noreferrer" class="sidebar-link text-sm font-medium">
+              {{ s.platform }} <span class="text-gray-600 dark:text-zinc-400 font-normal">— {{ s.handle }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section id="languages" class="space-y-2">
+        <h2 class="sidebar-heading">{{ titles.languages or "Languages" }}</h2>
+        <ul class="flex flex-wrap gap-2">
+          {% for l in profile.languages %}
+          <li class="tag-indigo text-xs">{{ l.name }} <span class="opacity-80">· {{ l.proficiency }}</span></li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section id="hobbies" class="space-y-2">
+        <h2 class="sidebar-heading">{{ titles.hobbies or "Hobbies" }}</h2>
+        <ul class="flex flex-wrap gap-2">
+          {% for h in profile.hobbies %}
+          <li class="tag-blue text-xs">{{ h }}</li>
+          {% endfor %}
+        </ul>
+      </section>
     </aside>
 
     <!-- Main sections -->
     <div class="flex-1 min-w-0 space-y-10">
-      <section id="experience"></section>
-      <section id="education"></section>
-      <section id="projects"></section>
-      <section id="skills" class="premium-card"></section>
-      <section id="courses"></section>
+      <section id="experience">
+        <h2 class="section-title">{{ titles.experience or "Experience" }}</h2>
+        <div class="space-y-5">
+          {% for exp in profile.experience %}
+          <div class="premium-card">
+            <div class="flex items-start gap-4 mb-4">
+              {% if exp.logo %}
+              <img src="{{ exp.logo }}" alt="{{ exp.company }} logo" width="44" height="44" loading="lazy" class="w-11 h-11 rounded-xl object-contain bg-white dark:bg-zinc-800 p-1 shadow-sm shrink-0" />
+              {% else %}
+              <div class="w-11 h-11 rounded-xl bg-gray-100 dark:bg-zinc-800 p-1 flex items-center justify-center shrink-0 shadow-sm border border-gray-200 dark:border-zinc-700"><span class="text-xl" aria-hidden="true">💼</span></div>
+              {% endif %}
+              <div>
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white leading-tight">{{ exp.role }}</h3>
+                <p class="text-slate-700 dark:text-zinc-300 text-sm font-semibold">{{ exp.company }}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-600 dark:text-zinc-400 mb-3 font-medium">
+              <span><span aria-hidden="true">📍</span> {{ exp.location }}</span>
+              <span><span aria-hidden="true">🗓</span> {{ exp.startDate | formatProfileDate(dateFmt) }} – {{ exp.endDate | formatProfileDate(dateFmt) }}</span>
+            </div>
+            <p class="text-gray-800 dark:text-zinc-300 text-base leading-relaxed mb-3">{{ exp.summary }}</p>
+            <ul class="space-y-1.5">
+              {% for h in exp.highlights %}
+              <li class="flex items-start gap-2 text-base text-gray-800 dark:text-zinc-300">
+                <span class="text-slate-600 dark:text-zinc-400 shrink-0 mt-0.5" aria-hidden="true">▸</span>
+                <span>{{ h }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section id="education">
+        <h2 class="section-title">{{ titles.education or "Education" }}</h2>
+        <div class="space-y-4">
+          {% for edu in profile.education %}
+          <div class="premium-card flex items-start gap-4">
+            {% if edu.logo %}
+            <img src="{{ edu.logo }}" alt="{{ edu.institution }} logo" width="48" height="48" loading="lazy" class="w-12 h-12 rounded-xl object-contain bg-white dark:bg-zinc-800 p-1.5 shadow-sm shrink-0" />
+            {% else %}
+            <div class="w-12 h-12 rounded-xl bg-gray-100 dark:bg-zinc-800 p-1.5 flex items-center justify-center shrink-0 shadow-sm"><span class="text-xl" aria-hidden="true">🏛️</span></div>
+            {% endif %}
+            <div>
+              <h3 class="text-base font-bold text-gray-900 dark:text-white">{{ edu.institution }}</h3>
+              <p class="text-slate-700 dark:text-zinc-300 text-sm font-medium mt-0.5">{{ edu.degree }}</p>
+              <p class="text-xs text-gray-600 dark:text-zinc-400 mt-1.5">
+                <span aria-hidden="true">🗓</span> {{ edu.startDate | formatProfileDate(dateFmt) }} – {{ edu.endDate | formatProfileDate(dateFmt) }}
+                &nbsp;·&nbsp;
+                <span aria-hidden="true">📍</span> {{ edu.location }}
+              </p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2 class="section-title">{{ titles.projects or "Projects" }}</h2>
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {% for proj in profile.projects %}
+          <article class="project-card flex flex-col">
+            <div class="project-img-wrap overflow-hidden aspect-[16/10] bg-zinc-100 dark:bg-zinc-800">
+              <img src="{{ proj.coverImage.src }}" alt="{{ proj.coverImage.alt or proj.title }}" width="600" height="375" loading="lazy"
+                class="w-full h-full object-cover project-img" />
+            </div>
+            <div class="p-5 flex flex-col gap-3 flex-grow">
+              <h3 class="text-base font-bold text-gray-900 dark:text-white">{{ proj.title }}</h3>
+              <p class="text-gray-700 dark:text-zinc-300 text-sm leading-relaxed flex-grow">{{ proj.summary }}</p>
+              <ul class="flex flex-wrap gap-1.5">
+                {% for t in proj.tags %}
+                <li class="tag-indigo text-xs">{{ t }}</li>
+                {% endfor %}
+              </ul>
+              <div class="flex gap-2 pt-1 flex-wrap">
+                {% for l in proj.links %}
+                <a href="{{ l.url | safeUrl }}" target="_blank" rel="noopener noreferrer" class="project-link">
+                  {{ l.label }} <span aria-hidden="true" class="ml-1">↗</span>
+                </a>
+                {% endfor %}
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section id="skills" class="premium-card">
+        <h2 class="section-title">{{ titles.skills or "Skills & Expertise" }}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {% for group in profile.skills %}
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-2">
+              <span aria-hidden="true">{{ group.icon }}</span> {{ group.category }}
+            </h3>
+            <ul class="flex flex-wrap gap-2">
+              {% for s in group.items %}
+              <li class="skill-pill">{{ s }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section id="courses">
+        <h2 class="section-title">{{ titles.courses or "Courses & Certifications" }}</h2>
+        <div class="space-y-4">
+          {% for c in profile.courses %}
+          <div class="premium-card flex items-start gap-4">
+            <div class="course-icon shrink-0" aria-hidden="true">🎓</div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-base font-bold text-gray-900 dark:text-white">{{ c.title }}</h3>
+              <p class="text-slate-700 dark:text-zinc-300 text-sm font-medium mt-0.5">{{ c.provider }}</p>
+              <p class="text-xs text-gray-600 dark:text-zinc-400 mt-1">
+                <span aria-hidden="true">🗓</span> {{ c.startDate | formatProfileDate(dateFmt) }} – {{ c.endDate | formatProfileDate(dateFmt) }}
+              </p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
     </div>
   </main>
 
   <footer id="site-footer"
-    class="text-center py-8 text-sm text-gray-500 dark:text-gray-500 border-t border-gray-200 dark:border-slate-800">
+    class="text-center py-8 text-sm text-gray-600 dark:text-zinc-400 border-t border-gray-200 dark:border-zinc-800">
+    {% if profile.footer and profile.footer.text %}
+    <p>{{ profile.footer.text }}</p>
+    {% else %}
+    <p>© <span id="footer-year"></span> {{ profile.profile.name }} — All rights reserved.</p>
+    {% endif %}
   </footer>
 
+  <script>
+    const fy = document.getElementById("footer-year");
+    if (fy) fy.textContent = new Date().getFullYear();
+  </script>
   <script src="/app.js" defer></script>
 </body>
 
